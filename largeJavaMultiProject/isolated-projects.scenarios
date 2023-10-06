@@ -1,0 +1,32 @@
+parallelSync {
+ title = "Parallel Sync"
+ warm-ups = 1
+ iterations = 3
+ clear-configuration-cache-state-before=BUILD
+ system-properties {
+  "org.gradle.configuration-cache.max-problems"="1000000"
+  "org.gradle.configuration-cache.problems"="warn"
+  "org.gradle.unsafe.isolated-projects" = "true"
+  "org.gradle.internal.invalidate-coupled-projects"="false"
+ } 
+ android-studio-sync {
+       idea-properties = ["gradle.tooling.models.parallel.fetch=true"] 
+ }
+}
+
+incrementalSync {
+ title = "Incremental Sync"
+ warm-ups = 1
+ iterations = 3
+ clear-configuration-cache-state-before=SCENARIO
+ system-properties {
+  "org.gradle.configuration-cache.max-problems"="1000000"
+  "org.gradle.configuration-cache.problems"="warn"
+  "org.gradle.unsafe.isolated-projects" = "true"
+  "org.gradle.internal.invalidate-coupled-projects"="false" 
+ } 
+ apply-build-script-change-to="project50/build.gradle"
+ android-studio-sync {
+       idea-properties = ["gradle.tooling.models.parallel.fetch=true"]
+ }
+}
