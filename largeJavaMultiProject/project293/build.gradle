@@ -7,35 +7,25 @@ version = "2.0"
 
 repositories {
 
-            maven {
-                name 'MAVEN_CENTRAL_MIRROR'
-                url 'https://repo.maven.apache.org/maven2/'
-            }
-
+    maven {
+        name 'MAVEN_CENTRAL_MIRROR'
+        url 'https://repo.maven.apache.org/maven2/'
+    }
 }
 
+dependencies {
 
-    dependencies {
-
-            api libs.commonsLang
+    api libs.commonsLang
     api libs.commonsHttpClient
     api libs.commonsCodec
     api libs.jclOverSlf4j
-            implementation libs.reflectasm
-            testImplementation libs.junit
+    implementation libs.reflectasm
+    testImplementation libs.junit
 
             api project(":project290")
     implementation project(":project291")
     implementation project(":project292")
-
-    }
-
-
-dependencies{
-
 }
-
-
 
 String compilerMemory = getProperty('compilerMemory')
 String testRunnerMemory = getProperty('testRunnerMemory')
