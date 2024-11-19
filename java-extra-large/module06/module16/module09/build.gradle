@@ -1,0 +1,16 @@
+dependencies {
+  api project(':module06:module14:module2')
+  api project(':module06:module18:module1')
+  api project(':module06:module16:module05')
+  api project(':module06:module16:module13')
+  api project(':module06:module16:module18')
+  api project(':module06:module27')
+  api project(':module06:module28:module9')
+  api project(':module07:module07:module4')
+  api project(':module08:module008:module4')
+  api project(':module08:module148')
+  api project(':module08:module253:module1')
+  api project(':module08:module290')
+  api project(':module08:module492:module1')
+  api project(':module08:module653')
+}

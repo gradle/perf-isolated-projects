@@ -1,0 +1,4 @@
+dependencies {
+  api project(':module06:module28:module9')
+  implementation project(':module08:module779:module12')
+}

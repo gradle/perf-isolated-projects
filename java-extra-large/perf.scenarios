@@ -1,0 +1,44 @@
+// Use this for debugging
+// jvm-args="-agentlib:jdwp=transport=dt_socket,server=n,address=localhost:5005,suspend=y"
+
+a-vintageSync {
+ title = "Vintage Sync"
+ warm-ups = 1
+ iterations = 3
+ system-properties {
+ }
+ android-studio-sync {
+  studio-jvm-args = ["-Xmx32g"]
+ }
+}
+
+b-parallelSync {
+ title = "Parallel Sync"
+ warm-ups = 1
+ iterations = 3
+ clear-configuration-cache-state-before=BUILD
+ system-properties {
+  "org.gradle.configuration-cache.max-problems"="10000000"
+  "org.gradle.configuration-cache.problems"="warn"
+  "org.gradle.unsafe.isolated-projects" = "true"
+ }
+ android-studio-sync {
+  studio-jvm-args = ["-Xmx32g"]
+ }
+}
+
+c-incrementalSync {
+ title = "Incremental Sync"
+ warm-ups = 1
+ iterations = 3
+ apply-build-script-change-to = "module08/module409/module05/module1/build.gradle"
+ system-properties {
+  "org.gradle.configuration-cache.max-problems"="10000000"
+  "org.gradle.configuration-cache.problems"="warn"
+  "org.gradle.unsafe.isolated-projects" = "true"
+  "org.gradle.internal.invalidate-coupled-projects"="false"
+ }
+ android-studio-sync {
+  studio-jvm-args = ["-Xmx32g"]
+ }
+}
