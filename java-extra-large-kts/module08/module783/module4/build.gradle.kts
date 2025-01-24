@@ -1,0 +1,5 @@
+dependencies {
+api(project(":module08:module253:module1"))
+api(project(":module08:module776:module1"))
+api(project(":module08:module783:module5"))
+}

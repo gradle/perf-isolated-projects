@@ -1,0 +1,4 @@
+dependencies {
+api(project(":module08:module444:module6"))
+implementation(project(":module08:module444:module5"))
+}
