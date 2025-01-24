@@ -1,0 +1,4 @@
+dependencies {
+implementation(project(":module12:module1:module4"))
+implementation(project(":module12:module7"))
+}

@@ -1,0 +1,15 @@
+dependencies {
+api(project(":module08:module043:module2"))
+api(project(":module08:module253:module1"))
+api(project(":module08:module361:module8"))
+api(project(":module08:module608:module9"))
+api(project(":module08:module839:module2"))
+implementation(project(":module02:module09:module2"))
+implementation(project(":module02:module39:module13:module2"))
+implementation(project(":module02:module39:module29:module2"))
+implementation(project(":module08:module222:module8"))
+implementation(project(":module08:module239:module1"))
+implementation(project(":module08:module253:module1"))
+implementation(project(":module08:module492:module1"))
+implementation(project(":module08:module652:module3"))
+}
