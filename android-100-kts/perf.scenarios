@@ -1,0 +1,49 @@
+default-scenarios = ["first_sync_with_cc"]
+
+first_sync_with_cc {
+  title = "First sync (cached external dependencies). CC"
+  warm-ups = 1
+  iterations = 1
+
+  daemon = cold
+
+  system-properties {
+    "org.gradle.workers.max" = "8"
+    "org.gradle.caching" = "true"
+
+    "org.gradle.configuration-cache" = "true"
+    "org.gradle.configuration-cache.parallel" = "false"
+    "org.gradle.parallel" = "false"
+    "org.gradle.configureondemand" = "false"
+  }
+
+  jvm-args = [
+    "-Dorg.gradle.internal.isolated-projects.caching=false", // Has no effect, when IP is not enabled
+  ]
+
+  // In-between builds, clear the Gradle User Home in a special way.
+  // Remove everything except external dependencies to avoid downloading them again.
+  // The external dependencies are populated by the initial warm-up builds.
+  clear-dir = [{
+    schedule = BUILD
+    target = "gradle-user-home"
+    keep = [
+      "caches",
+      "wrapper", // keep the wrapper to avoid re-downloading Gradle, mimics `clear-gradle-user-home-before` option
+      "kotlin-profile", // this directory contains only lightweight Kotlin stats, and Android Studio throws logs many exceptions, if it gets deleted while AS is running
+    ]
+  }, {
+    schedule = BUILD
+    target = "gradle-user-home/caches"
+    keep = ["modules-2"]
+  }]
+
+  measured-build-ops = [
+    "org.gradle.initialization.ConfigureBuildBuildOperationType"
+  ]
+
+  android-studio-sync {
+    studio-jvm-args = ["-Xms8g", "-Xmx8g"]
+    idea-properties = ["gradle.tooling.models.parallel.fetch=true"]
+  }
+}
