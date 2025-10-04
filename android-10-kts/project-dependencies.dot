@@ -1,0 +1,15 @@
+digraph G {
+"feature:contact" -> "core:push";
+"feature:login" -> "core:push";
+"feature:identity" -> "core:push";
+"domain:checkout" -> "feature:contact";
+"domain:cart" -> "feature:identity";
+"domain:cart" -> "feature:contact";
+"repository:user" -> "domain:checkout";
+"repository:profile" -> "domain:checkout";
+"repository:feed" -> "domain:cart";
+"model:comment" -> "repository:feed";
+"model:comment" -> "repository:profile";
+"model:comment" -> "repository:user";
+"app:app" -> "model:comment";
+}
