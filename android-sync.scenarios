@@ -26,6 +26,10 @@ base_scenario {
     "org.gradle.caching" = "true"
   }
 
+  jvm-args = [
+    "-Dorg.gradle.internal.operations.verbose.locking=true"
+  ]
+
   measured-build-ops = [
     "org.gradle.initialization.ConfigureBuildBuildOperationType"
   ]
@@ -44,7 +48,7 @@ base_pre_build_cleaning = ${base_scenario} {
   // The external dependencies are populated by the initial warm-up builds.
   clear-dir = [{
     schedule = BUILD
-    target = "gradle-user-home"
+    target = "../gradle-user-home"
     keep = [
       "caches"
       "wrapper" // keep the wrapper to avoid re-downloading Gradle, mimics `clear-gradle-user-home-before` option
@@ -52,7 +56,7 @@ base_pre_build_cleaning = ${base_scenario} {
     ]
   }, {
     schedule = BUILD
-    target = "gradle-user-home/caches"
+    target = "../gradle-user-home/caches"
     keep = ["modules-2"]
   }, {
     schedule = BUILD
@@ -309,23 +313,23 @@ base_project_change_warm = ${base_scenario} {
   apply-build-script-change-to = "core/push/build.gradle.kts"
 }
 resync_pr_change_vt_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. Vintage. Cold"
+  title = "Resync. Project change. Vintage. Warm"
 }
 resync_pr_change_cc_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. CC. Cold"
+  title = "Resync. Project change. CC. Warm"
   system-properties {
     "org.gradle.configuration-cache" = "true"
   }
 }
 resync_pr_change_pcc_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. ParCC. Cold"
+  title = "Resync. Project change. ParCC. Warm"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
   }
 }
 resync_pr_change_pcc_par_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. ParCC and ParExec. Cold"
+  title = "Resync. Project change. ParCC and ParExec. Warm"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
@@ -333,7 +337,7 @@ resync_pr_change_pcc_par_warm = ${base_project_change_warm} {
   }
 }
 resync_pr_change_pcc_par_cod_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. ParCC and ParExec and CoD. Cold"
+  title = "Resync. Project change. ParCC and ParExec and CoD. Warm"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
@@ -342,7 +346,7 @@ resync_pr_change_pcc_par_cod_warm = ${base_project_change_warm} {
   }
 }
 resync_pr_change_pip_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. ParIP. Cold"
+  title = "Resync. Project change. ParIP. Warm"
   system-properties {
     "org.gradle.unsafe.isolated-projects" = "true"
   }
@@ -352,7 +356,7 @@ resync_pr_change_pip_warm = ${base_project_change_warm} {
   ]
 }
 resync_pr_change_pip_iip_warm = ${base_project_change_warm} {
-  title = "Resync. Project change. ParIP and IncIp. Cold"
+  title = "Resync. Project change. ParIP and IncIp. Warm"
   system-properties {
     "org.gradle.unsafe.isolated-projects" = "true"
   }
