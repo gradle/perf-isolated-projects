@@ -7,6 +7,9 @@ scenario-groups {
   resync_bl_abi_change_cold_all = [resync_bl_abi_change_vt_cold, resync_bl_abi_change_cc_cold, resync_bl_abi_change_pcc_cold, resync_bl_abi_change_pcc_par_cold, resync_bl_abi_change_pcc_par_cod_cold, resync_bl_abi_change_pip_cold, resync_bl_abi_change_pip_iip_cold]
   resync_bl_abi_change_cold = [resync_bl_abi_change_cc_cold, resync_bl_abi_change_pcc_par_cold, resync_bl_abi_change_pip_cold]
 
+  resync_bl_abi_change_warm_all = [resync_bl_abi_change_vt_warm, resync_bl_abi_change_cc_warm, resync_bl_abi_change_pcc_warm, resync_bl_abi_change_pcc_par_warm, resync_bl_abi_change_pcc_par_cod_warm, resync_bl_abi_change_pip_warm, resync_bl_abi_change_pip_iip_warm]
+  resync_bl_abi_change_warm = [resync_bl_abi_change_cc_warm, resync_bl_abi_change_pcc_par_warm, resync_bl_abi_change_pip_warm]
+
   resync_st_scr_change_cold_all = [resync_st_scr_change_vt_cold, resync_st_scr_change_cc_cold, resync_st_scr_change_pcc_cold, resync_st_scr_change_pcc_par_cold, resync_st_scr_change_pcc_par_cod_cold, resync_st_scr_change_pip_cold, resync_st_scr_change_pip_iip_cold]
   resync_st_scr_change_cold = [resync_st_scr_change_cc_cold, resync_st_scr_change_pcc_par_cold, resync_st_scr_change_pip_cold]
 
@@ -21,6 +24,9 @@ scenario-groups {
 
   resync_no_change_cold_all = [resync_no_change_vt_cold, resync_no_change_cc_cold, resync_no_change_pcc_cold, resync_no_change_pcc_par_cold, resync_no_change_pcc_par_cod_cold, resync_no_change_pip_cold, resync_no_change_pip_iip_cold]
   resync_no_change_cold = [resync_no_change_cc_cold, resync_no_change_pcc_par_cold, resync_no_change_pip_cold]
+
+  resync_no_change_warm_all = [resync_no_change_vt_warm, resync_no_change_cc_warm, resync_no_change_pcc_warm, resync_no_change_pcc_par_warm, resync_no_change_pcc_par_cod_warm, resync_no_change_pip_warm, resync_no_change_pip_iip_warm]
+  resync_no_change_warm = [resync_no_change_cc_warm, resync_no_change_pcc_par_warm, resync_no_change_pip_warm]
 }
 
 base_jvm_args = [
@@ -154,6 +160,19 @@ resync_bl_abi_change_pcc_par_cod_cold = ${base_bl_abi_change_cold} ${mode_pcc_pa
 resync_bl_abi_change_pip_cold = ${base_bl_abi_change_cold} ${mode_ip} {title = "Resync. Build-logic ABI change. ParIP. Cold"}
 resync_bl_abi_change_pip_iip_cold = ${base_bl_abi_change_cold} ${mode_iip} {title = "Resync. Build-logic ABI change. ParIP and IncIP. Cold"}
 
+# Resync. Build-logic classpath ABI change. Warm daemon
+base_bl_abi_change_warm = ${base_scenario} {
+  daemon = warm
+  apply-abi-change-to = "build-logic/convention/src/main/kotlin/com/logic/utils.kt"
+}
+resync_bl_abi_change_vt_warm = ${base_bl_abi_change_warm} {title = "Resync. Build-logic ABI change. Vintage. Warm"}
+resync_bl_abi_change_cc_warm = ${base_bl_abi_change_warm} ${mode_cc} {title = "Resync. Build-logic ABI change. CC. Warm"}
+resync_bl_abi_change_pcc_warm = ${base_bl_abi_change_warm} ${mode_pcc} {title = "Resync. Build-logic ABI change. ParCC. Warm"}
+resync_bl_abi_change_pcc_par_warm = ${base_bl_abi_change_warm} ${mode_pcc_par} {title = "Resync. Build-logic ABI change. ParCC and ParExec. Warm"}
+resync_bl_abi_change_pcc_par_cod_warm = ${base_bl_abi_change_warm} ${mode_pcc_par_cod} {title = "Resync. Build-logic ABI change. ParCC and ParExec and CoD. Warm"}
+resync_bl_abi_change_pip_warm = ${base_bl_abi_change_warm} ${mode_ip} {title = "Resync. Build-logic ABI change. ParIP. Warm"}
+resync_bl_abi_change_pip_iip_warm = ${base_bl_abi_change_warm} ${mode_iip} {title = "Resync. Build-logic ABI change. ParIP and IncIP. Warm"}
+
 # Resync. Settings script change. Cold daemon
 base_st_scr_change_cold = ${base_scenario} {
   daemon = cold
@@ -217,3 +236,15 @@ resync_no_change_pcc_par_cold = ${base_no_change_cold} ${mode_pcc_par} {title = 
 resync_no_change_pcc_par_cod_cold = ${base_no_change_cold} ${mode_pcc_par_cod} {title = "Resync. No change. ParCC and ParExec and CoD. Cold"}
 resync_no_change_pip_cold = ${base_no_change_cold} ${mode_ip} {title = "Resync. No change. ParIP. Cold"}
 resync_no_change_pip_iip_cold = ${base_no_change_cold} ${mode_iip} {title = "Resync. No change. ParIP and IncIP. Cold"}
+
+# Resync. No change. Warm daemon
+base_no_change_warm = ${base_scenario} {
+  daemon = warm
+}
+resync_no_change_vt_warm = ${base_no_change_warm} {title = "Resync. No change. Vintage. Warm"}
+resync_no_change_cc_warm = ${base_no_change_warm} ${mode_cc} {title = "Resync. No change. CC. Warm"}
+resync_no_change_pcc_warm = ${base_no_change_warm} ${mode_pcc} {title = "Resync. No change. ParCC. Warm"}
+resync_no_change_pcc_par_warm = ${base_no_change_warm} ${mode_pcc_par} {title = "Resync. No change. ParCC and ParExec. Warm"}
+resync_no_change_pcc_par_cod_warm = ${base_no_change_warm} ${mode_pcc_par_cod} {title = "Resync. No change. ParCC and ParExec and CoD. Warm"}
+resync_no_change_pip_warm = ${base_no_change_warm} ${mode_ip} {title = "Resync. No change. ParIP. Warm"}
+resync_no_change_pip_iip_warm = ${base_no_change_warm} ${mode_iip} {title = "Resync. No change. ParIP and IncIP. Warm"}
