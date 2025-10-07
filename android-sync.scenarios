@@ -4,8 +4,8 @@ scenario-groups {
   fsync_all = ["fsync_vt", "fsync_cc", "fsync_pcc", "fsync_pcc_par", "fsync_pcc_par_cod", "fsync_pip", "fsync_pip_iip"]
   fsync = ["fsync_pcc", "fsync_pcc_par", "fsync_pip", "fsync_pip_iip"]
 
-  resync_no_change_cold_all = ["resync_no_change_vt_cold", "resync_no_change_cc_cold", "resync_no_change_pcc_cold", "resync_no_change_pcc_par_cold", "resync_no_change_pcc_par_cod_cold", "resync_no_change_pip_cold", "resync_no_change_pip_iip_cold"]
-  resync_no_change_cold = ["resync_no_change_cc_cold", "resync_no_change_pcc_par_cold", "resync_no_change_pip_cold"]
+  resync_bl_abi_change_cold_all = ["resync_bl_abi_change_vt_cold", "resync_bl_abi_change_cc_cold", "resync_bl_abi_change_pcc_cold", "resync_bl_abi_change_pcc_par_cold", "resync_bl_abi_change_pcc_par_cod_cold", "resync_bl_abi_change_pip_cold", "resync_bl_abi_change_pip_iip_cold"]
+  resync_bl_abi_change_cold = ["resync_bl_abi_change_cc_cold", "resync_bl_abi_change_pcc_par_cold", "resync_bl_abi_change_pip_cold"]
 
   resync_bl_change_cold_all = ["resync_bl_change_vt_cold", "resync_bl_change_cc_cold", "resync_bl_change_pcc_cold", "resync_bl_change_pcc_par_cold", "resync_bl_change_pcc_par_cod_cold", "resync_bl_change_pip_cold", "resync_bl_change_pip_iip_cold"]
   resync_bl_change_cold = ["resync_bl_change_cc_cold", "resync_bl_change_pcc_par_cold", "resync_bl_change_pip_cold"]
@@ -18,6 +18,9 @@ scenario-groups {
 
   resync_pr_change_warm_all = ["resync_pr_change_vt_warm", "resync_pr_change_cc_warm", "resync_pr_change_pcc_warm", "resync_pr_change_pcc_par_warm", "resync_pr_change_pcc_par_cod_warm", "resync_pr_change_pip_warm", "resync_pr_change_pip_iip_warm"]
   resync_pr_change_warm = ["resync_pr_change_cc_warm", "resync_pr_change_pcc_par_warm", "resync_pr_change_pip_warm"]
+
+  resync_no_change_cold_all = ["resync_no_change_vt_cold", "resync_no_change_cc_cold", "resync_no_change_pcc_cold", "resync_no_change_pcc_par_cold", "resync_no_change_pcc_par_cod_cold", "resync_no_change_pip_cold", "resync_no_change_pip_iip_cold"]
+  resync_no_change_cold = ["resync_no_change_cc_cold", "resync_no_change_pcc_par_cold", "resync_no_change_pip_cold"]
 }
 
 base_scenario {
@@ -134,36 +137,37 @@ fsync_pip_iip = ${base_fsync} {
   ]
 }
 
-# Resync. No change. Cold
-base_no_change_cold = ${base_scenario} {
+# Resync. Build-logic classpath ABI change. Cold daemon
+base_bl_abi_change_cold = ${base_scenario} {
   daemon = cold
+  apply-abi-change-to = "build-logic/convention/src/main/kotlin/com/logic/utils.kt"
 }
-resync_no_change_vt_cold = ${base_no_change_cold} {
-  title = "Resync. No change. Vintage. Cold"
+resync_bl_abi_change_vt_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. Vintage. Cold"
 }
-resync_no_change_cc_cold = ${base_no_change_cold} {
-  title = "Resync. No change. CC. Cold"
+resync_bl_abi_change_cc_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. CC. Cold"
   system-properties {
     "org.gradle.configuration-cache" = "true"
   }
 }
-resync_no_change_pcc_cold = ${base_no_change_cold} {
-  title = "Resync. No change. ParCC. Cold"
+resync_bl_abi_change_pcc_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. ParCC. Cold"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
   }
 }
-resync_no_change_pcc_par_cold = ${base_no_change_cold} {
-  title = "Resync. No change. ParCC and ParExec. Cold"
+resync_bl_abi_change_pcc_par_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. ParCC and ParExec. Cold"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
     "org.gradle.parallel" = "true"
   }
 }
-resync_no_change_pcc_par_cod_cold = ${base_no_change_cold} {
-  title = "Resync. No change. ParCC and ParExec and CoD. Cold"
+resync_bl_abi_change_pcc_par_cod_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. ParCC and ParExec and CoD. Cold"
   system-properties {
     "org.gradle.configuration-cache" = "true"
     "org.gradle.configuration-cache.parallel" = "true"
@@ -171,8 +175,8 @@ resync_no_change_pcc_par_cod_cold = ${base_no_change_cold} {
     "org.gradle.configureondemand" = "true"
   }
 }
-resync_no_change_pip_cold = ${base_no_change_cold} {
-  title = "Resync. No change. ParIP. Cold"
+resync_bl_abi_change_pip_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. ParIP. Cold"
   system-properties {
     "org.gradle.unsafe.isolated-projects" = "true"
   }
@@ -181,8 +185,8 @@ resync_no_change_pip_cold = ${base_no_change_cold} {
     "-Dorg.gradle.internal.isolated-projects.caching=false"
   ]
 }
-resync_no_change_pip_iip_cold = ${base_no_change_cold} {
-  title = "Resync. No change. ParIP and IncIP. Cold"
+resync_bl_abi_change_pip_iip_cold = ${base_bl_abi_change_cold} {
+  title = "Resync. Build-logic ABI change. ParIP and IncIP. Cold"
   system-properties {
     "org.gradle.unsafe.isolated-projects" = "true"
   }
@@ -192,7 +196,7 @@ resync_no_change_pip_iip_cold = ${base_no_change_cold} {
   ]
 }
 
-# Resync. Settings change. Cold
+# Resync. Settings change. Cold daemon
 base_settings_change_cold = ${base_scenario} {
   daemon = cold
   apply-build-script-change-to = "settings.gradle.kts"
@@ -251,7 +255,7 @@ resync_bl_change_pip_iip_cold = ${base_settings_change_cold} {
   ]
 }
 
-# Resync. Settings change. Warm
+# Resync. Settings change. Warm daemon
 base_settings_change_warm = ${base_scenario} {
   daemon = warm
   apply-build-script-change-to = "settings.gradle.kts"
@@ -310,7 +314,7 @@ resync_bl_change_pip_iip_warm = ${base_settings_change_warm} {
   ]
 }
 
-# Resync. Build script change. Cold
+# Resync. Build script change. Cold daemon
 base_project_change_cold = ${base_scenario} {
   daemon = cold
   apply-build-script-change-to = "core/push/build.gradle.kts"
@@ -419,6 +423,64 @@ resync_pr_change_pip_warm = ${base_project_change_warm} {
 }
 resync_pr_change_pip_iip_warm = ${base_project_change_warm} {
   title = "Resync. Project change. ParIP and IncIp. Warm"
+  system-properties {
+    "org.gradle.unsafe.isolated-projects" = "true"
+  }
+  jvm-args = [
+    "-Dorg.gradle.internal.isolated-projects.parallel=true"
+    "-Dorg.gradle.internal.isolated-projects.caching=tooling"
+  ]
+}
+
+# Resync. No change. Cold daemon
+base_no_change_cold = ${base_scenario} {
+  daemon = cold
+}
+resync_no_change_vt_cold = ${base_no_change_cold} {
+  title = "Resync. No change. Vintage. Cold"
+}
+resync_no_change_cc_cold = ${base_no_change_cold} {
+  title = "Resync. No change. CC. Cold"
+  system-properties {
+    "org.gradle.configuration-cache" = "true"
+  }
+}
+resync_no_change_pcc_cold = ${base_no_change_cold} {
+  title = "Resync. No change. ParCC. Cold"
+  system-properties {
+    "org.gradle.configuration-cache" = "true"
+    "org.gradle.configuration-cache.parallel" = "true"
+  }
+}
+resync_no_change_pcc_par_cold = ${base_no_change_cold} {
+  title = "Resync. No change. ParCC and ParExec. Cold"
+  system-properties {
+    "org.gradle.configuration-cache" = "true"
+    "org.gradle.configuration-cache.parallel" = "true"
+    "org.gradle.parallel" = "true"
+  }
+}
+resync_no_change_pcc_par_cod_cold = ${base_no_change_cold} {
+  title = "Resync. No change. ParCC and ParExec and CoD. Cold"
+  system-properties {
+    "org.gradle.configuration-cache" = "true"
+    "org.gradle.configuration-cache.parallel" = "true"
+    "org.gradle.parallel" = "true"
+    "org.gradle.configureondemand" = "true"
+  }
+}
+resync_no_change_pip_cold = ${base_no_change_cold} {
+  title = "Resync. No change. ParIP. Cold"
+  system-properties {
+    "org.gradle.unsafe.isolated-projects" = "true"
+  }
+  jvm-args = [
+    "-Dorg.gradle.internal.isolated-projects.parallel=true"
+    "-Dorg.gradle.internal.isolated-projects.caching=false"
+  ]
+}
+resync_no_change_pip_iip_cold = ${base_no_change_cold} {
+  title = "Resync. No change. ParIP and IncIP. Cold"
   system-properties {
     "org.gradle.unsafe.isolated-projects" = "true"
   }
