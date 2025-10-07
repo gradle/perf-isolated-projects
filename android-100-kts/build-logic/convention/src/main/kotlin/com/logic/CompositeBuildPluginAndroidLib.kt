@@ -19,7 +19,7 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
             }
 
             extensions.configure<com.android.build.gradle.LibraryExtension> {
-                namespace = "com.awesome." + target.name.replace(":", "_").replace("-", "")
+                namespace = "com.awesome." + target.name.asProjectNameToNamespace()
                 compileSdk = 36
                 defaultConfig {
                     minSdk = 24

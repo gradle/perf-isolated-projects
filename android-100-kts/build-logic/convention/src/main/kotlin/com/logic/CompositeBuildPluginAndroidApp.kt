@@ -21,10 +21,10 @@ class CompositeBuildPluginAndroidApp : Plugin<Project> {
             }
 
             extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
-                namespace = "com.awesome." + target.name.replace(":", "_").replace("-", "")
+                namespace = "com.awesome." + target.name.asProjectNameToNamespace()
                 compileSdk = 36
                 defaultConfig {
-                    applicationId = "com.awesome." + target.name.replace(":", "_").replace("-", "")
+                    applicationId = "com.awesome." + target.name.asProjectNameToNamespace()
                     minSdk = 24
                     targetSdk = 36
                     versionCode = 1
