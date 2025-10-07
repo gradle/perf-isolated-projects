@@ -1,4 +1,4 @@
-//default-scenarios = []
+default-scenarios = []
 
 scenario-groups {
   fsync_all = [fsync_vt, fsync_cc, fsync_pcc, fsync_pcc_par, fsync_pcc_par_cod, fsync_pip, fsync_pip_iip]
@@ -7,17 +7,17 @@ scenario-groups {
   resync_bl_abi_change_cold_all = [resync_bl_abi_change_vt_cold, resync_bl_abi_change_cc_cold, resync_bl_abi_change_pcc_cold, resync_bl_abi_change_pcc_par_cold, resync_bl_abi_change_pcc_par_cod_cold, resync_bl_abi_change_pip_cold, resync_bl_abi_change_pip_iip_cold]
   resync_bl_abi_change_cold = [resync_bl_abi_change_cc_cold, resync_bl_abi_change_pcc_par_cold, resync_bl_abi_change_pip_cold]
 
-  resync_bl_change_cold_all = [resync_bl_change_vt_cold, resync_bl_change_cc_cold, resync_bl_change_pcc_cold, resync_bl_change_pcc_par_cold, resync_bl_change_pcc_par_cod_cold, resync_bl_change_pip_cold, resync_bl_change_pip_iip_cold]
-  resync_bl_change_cold = [resync_bl_change_cc_cold, resync_bl_change_pcc_par_cold, resync_bl_change_pip_cold]
+  resync_st_scr_change_cold_all = [resync_st_scr_change_vt_cold, resync_st_scr_change_cc_cold, resync_st_scr_change_pcc_cold, resync_st_scr_change_pcc_par_cold, resync_st_scr_change_pcc_par_cod_cold, resync_st_scr_change_pip_cold, resync_st_scr_change_pip_iip_cold]
+  resync_st_scr_change_cold = [resync_st_scr_change_cc_cold, resync_st_scr_change_pcc_par_cold, resync_st_scr_change_pip_cold]
 
-  resync_bl_change_warm_all = [resync_bl_change_vt_warm, resync_bl_change_cc_warm, resync_bl_change_pcc_warm, resync_bl_change_pcc_par_warm, resync_bl_change_pcc_par_cod_warm, resync_bl_change_pip_warm, resync_bl_change_pip_iip_warm]
-  resync_bl_change_warm = [resync_bl_change_cc_warm, resync_bl_change_pcc_par_warm, resync_bl_change_pip_warm]
+  resync_st_scr_change_warm_all = [resync_st_scr_change_vt_warm, resync_st_scr_change_cc_warm, resync_st_scr_change_pcc_warm, resync_st_scr_change_pcc_par_warm, resync_st_scr_change_pcc_par_cod_warm, resync_st_scr_change_pip_warm, resync_st_scr_change_pip_iip_warm]
+  resync_st_scr_change_warm = [resync_st_scr_change_cc_warm, resync_st_scr_change_pcc_par_warm, resync_st_scr_change_pip_warm]
 
-  resync_pr_change_cold_all = [resync_pr_change_vt_cold, resync_pr_change_cc_cold, resync_pr_change_pcc_cold, resync_pr_change_pcc_par_cold, resync_pr_change_pcc_par_cod_cold, resync_pr_change_pip_cold, resync_pr_change_pip_iip_cold]
-  resync_pr_change_cold = [resync_pr_change_cc_cold, resync_pr_change_pcc_par_cold, resync_pr_change_pip_cold]
+  resync_pr_scr_change_cold_all = [resync_pr_scr_change_vt_cold, resync_pr_scr_change_cc_cold, resync_pr_scr_change_pcc_cold, resync_pr_scr_change_pcc_par_cold, resync_pr_scr_change_pcc_par_cod_cold, resync_pr_scr_change_pip_cold, resync_pr_scr_change_pip_iip_cold]
+  resync_pr_scr_change_cold = [resync_pr_scr_change_cc_cold, resync_pr_scr_change_pcc_par_cold, resync_pr_scr_change_pip_cold]
 
-  resync_pr_change_warm_all = [resync_pr_change_vt_warm, resync_pr_change_cc_warm, resync_pr_change_pcc_warm, resync_pr_change_pcc_par_warm, resync_pr_change_pcc_par_cod_warm, resync_pr_change_pip_warm, resync_pr_change_pip_iip_warm]
-  resync_pr_change_warm = [resync_pr_change_cc_warm, resync_pr_change_pcc_par_warm, resync_pr_change_pip_warm]
+  resync_pr_scr_change_warm_all = [resync_pr_scr_change_vt_warm, resync_pr_scr_change_cc_warm, resync_pr_scr_change_pcc_warm, resync_pr_scr_change_pcc_par_warm, resync_pr_scr_change_pcc_par_cod_warm, resync_pr_scr_change_pip_warm, resync_pr_scr_change_pip_iip_warm]
+  resync_pr_scr_change_warm = [resync_pr_scr_change_cc_warm, resync_pr_scr_change_pcc_par_warm, resync_pr_scr_change_pip_warm]
 
   resync_no_change_cold_all = [resync_no_change_vt_cold, resync_no_change_cc_cold, resync_no_change_pcc_cold, resync_no_change_pcc_par_cold, resync_no_change_pcc_par_cod_cold, resync_no_change_pip_cold, resync_no_change_pip_iip_cold]
   resync_no_change_cold = [resync_no_change_cc_cold, resync_no_change_pcc_par_cold, resync_no_change_pip_cold]
@@ -154,57 +154,57 @@ resync_bl_abi_change_pcc_par_cod_cold = ${base_bl_abi_change_cold} ${mode_pcc_pa
 resync_bl_abi_change_pip_cold = ${base_bl_abi_change_cold} ${mode_ip} {title = "Resync. Build-logic ABI change. ParIP. Cold"}
 resync_bl_abi_change_pip_iip_cold = ${base_bl_abi_change_cold} ${mode_iip} {title = "Resync. Build-logic ABI change. ParIP and IncIP. Cold"}
 
-# Resync. Settings change. Cold daemon
-base_settings_change_cold = ${base_scenario} {
+# Resync. Settings script change. Cold daemon
+base_st_scr_change_cold = ${base_scenario} {
   daemon = cold
   apply-build-script-change-to = "settings.gradle.kts"
 }
-resync_bl_change_vt_cold = ${base_settings_change_cold} {title = "Resync. Settings change. Vintage. Cold"}
-resync_bl_change_cc_cold = ${base_settings_change_cold} ${mode_cc} {title = "Resync. Settings change. CC. Cold"}
-resync_bl_change_pcc_cold = ${base_settings_change_cold} ${mode_pcc} {title = "Resync. Settings change. ParCC. Cold"}
-resync_bl_change_pcc_par_cold = ${base_settings_change_cold} ${mode_pcc_par} {title = "Resync. Settings change. ParCC and ParExec. Cold"}
-resync_bl_change_pcc_par_cod_cold = ${base_settings_change_cold} ${mode_pcc_par_cod} {title = "Resync. Settings change. ParCC and ParExec and CoD. Cold"}
-resync_bl_change_pip_cold = ${base_settings_change_cold} ${mode_ip} {title = "Resync. Settings change. ParIP. Cold"}
-resync_bl_change_pip_iip_cold = ${base_settings_change_cold} ${mode_iip} {title = "Resync. Settings change. ParIP and IncIP. Cold"}
+resync_st_scr_change_vt_cold = ${base_st_scr_change_cold} {title = "Resync. Settings change. Vintage. Cold"}
+resync_st_scr_change_cc_cold = ${base_st_scr_change_cold} ${mode_cc} {title = "Resync. Settings change. CC. Cold"}
+resync_st_scr_change_pcc_cold = ${base_st_scr_change_cold} ${mode_pcc} {title = "Resync. Settings change. ParCC. Cold"}
+resync_st_scr_change_pcc_par_cold = ${base_st_scr_change_cold} ${mode_pcc_par} {title = "Resync. Settings change. ParCC and ParExec. Cold"}
+resync_st_scr_change_pcc_par_cod_cold = ${base_st_scr_change_cold} ${mode_pcc_par_cod} {title = "Resync. Settings change. ParCC and ParExec and CoD. Cold"}
+resync_st_scr_change_pip_cold = ${base_st_scr_change_cold} ${mode_ip} {title = "Resync. Settings change. ParIP. Cold"}
+resync_st_scr_change_pip_iip_cold = ${base_st_scr_change_cold} ${mode_iip} {title = "Resync. Settings change. ParIP and IncIP. Cold"}
 
-# Resync. Settings change. Warm daemon
-base_settings_change_warm = ${base_scenario} {
+# Resync. Settings script change. Warm daemon
+base_st_scr_change_warm = ${base_scenario} {
   daemon = warm
   apply-build-script-change-to = "settings.gradle.kts"
 }
-resync_bl_change_vt_warm = ${base_settings_change_warm} {title = "Resync. Settings change. Vintage. Warm"}
-resync_bl_change_cc_warm = ${base_settings_change_warm} ${mode_cc} {title = "Resync. Settings change. CC. Warm"}
-resync_bl_change_pcc_warm = ${base_settings_change_warm} ${mode_pcc} {title = "Resync. Settings change. ParCC. Warm"}
-resync_bl_change_pcc_par_warm = ${base_settings_change_warm} ${mode_pcc_par} {title = "Resync. Settings change. ParCC and ParExec. Warm"}
-resync_bl_change_pcc_par_cod_warm = ${base_settings_change_warm} ${mode_pcc_par_cod} {title = "Resync. Settings change. ParCC and ParExec and CoD. Warm"}
-resync_bl_change_pip_warm = ${base_settings_change_warm} ${mode_ip} {title = "Resync. Settings change. ParIP. Warm"}
-resync_bl_change_pip_iip_warm = ${base_settings_change_warm} ${mode_iip} {title = "Resync. Settings change. ParIP and IncIP. Warm"}
+resync_st_scr_change_vt_warm = ${base_st_scr_change_warm} {title = "Resync. Settings change. Vintage. Warm"}
+resync_st_scr_change_cc_warm = ${base_st_scr_change_warm} ${mode_cc} {title = "Resync. Settings change. CC. Warm"}
+resync_st_scr_change_pcc_warm = ${base_st_scr_change_warm} ${mode_pcc} {title = "Resync. Settings change. ParCC. Warm"}
+resync_st_scr_change_pcc_par_warm = ${base_st_scr_change_warm} ${mode_pcc_par} {title = "Resync. Settings change. ParCC and ParExec. Warm"}
+resync_st_scr_change_pcc_par_cod_warm = ${base_st_scr_change_warm} ${mode_pcc_par_cod} {title = "Resync. Settings change. ParCC and ParExec and CoD. Warm"}
+resync_st_scr_change_pip_warm = ${base_st_scr_change_warm} ${mode_ip} {title = "Resync. Settings change. ParIP. Warm"}
+resync_st_scr_change_pip_iip_warm = ${base_st_scr_change_warm} ${mode_iip} {title = "Resync. Settings change. ParIP and IncIP. Warm"}
 
-# Resync. Build script change. Cold daemon
-base_project_change_cold = ${base_scenario} {
+# Resync. Project build script change. Cold daemon
+base_pr_scr_change_cold = ${base_scenario} {
   daemon = cold
   apply-build-script-change-to = "core/push/build.gradle.kts"
 }
-resync_pr_change_vt_cold = ${base_project_change_cold} {title = "Resync. Project change. Vintage. Cold"}
-resync_pr_change_cc_cold = ${base_project_change_cold} ${mode_cc} {title = "Resync. Project change. CC. Cold"}
-resync_pr_change_pcc_cold = ${base_project_change_cold} ${mode_pcc} {title = "Resync. Project change. ParCC. Cold"}
-resync_pr_change_pcc_par_cold = ${base_project_change_cold} ${mode_pcc_par} {title = "Resync. Project change. ParCC and ParExec. Cold"}
-resync_pr_change_pcc_par_cod_cold = ${base_project_change_cold} ${mode_pcc_par_cod} {title = "Resync. Project change. ParCC and ParExec and CoD. Cold"}
-resync_pr_change_pip_cold = ${base_project_change_cold} ${mode_ip} {title = "Resync. Project change. ParIP. Cold"}
-resync_pr_change_pip_iip_cold = ${base_project_change_cold} ${mode_iip} {title = "Resync. Project change. ParIP and IncIp. Cold"}
+resync_pr_scr_change_vt_cold = ${base_pr_scr_change_cold} {title = "Resync. Project change. Vintage. Cold"}
+resync_pr_scr_change_cc_cold = ${base_pr_scr_change_cold} ${mode_cc} {title = "Resync. Project change. CC. Cold"}
+resync_pr_scr_change_pcc_cold = ${base_pr_scr_change_cold} ${mode_pcc} {title = "Resync. Project change. ParCC. Cold"}
+resync_pr_scr_change_pcc_par_cold = ${base_pr_scr_change_cold} ${mode_pcc_par} {title = "Resync. Project change. ParCC and ParExec. Cold"}
+resync_pr_scr_change_pcc_par_cod_cold = ${base_pr_scr_change_cold} ${mode_pcc_par_cod} {title = "Resync. Project change. ParCC and ParExec and CoD. Cold"}
+resync_pr_scr_change_pip_cold = ${base_pr_scr_change_cold} ${mode_ip} {title = "Resync. Project change. ParIP. Cold"}
+resync_pr_scr_change_pip_iip_cold = ${base_pr_scr_change_cold} ${mode_iip} {title = "Resync. Project change. ParIP and IncIp. Cold"}
 
-# Resync. Build script change. Warm daemon
-base_project_change_warm = ${base_scenario} {
+# Resync. Project build script change. Warm daemon
+base_pr_scr_change_warm = ${base_scenario} {
   daemon = warm
   apply-build-script-change-to = "core/push/build.gradle.kts"
 }
-resync_pr_change_vt_warm = ${base_project_change_warm} {title = "Resync. Project change. Vintage. Warm"}
-resync_pr_change_cc_warm = ${base_project_change_warm} ${mode_cc} {title = "Resync. Project change. CC. Warm"}
-resync_pr_change_pcc_warm = ${base_project_change_warm} ${mode_pcc} {title = "Resync. Project change. ParCC. Warm"}
-resync_pr_change_pcc_par_warm = ${base_project_change_warm} ${mode_pcc_par} {title = "Resync. Project change. ParCC and ParExec. Warm"}
-resync_pr_change_pcc_par_cod_warm = ${base_project_change_warm} ${mode_pcc_par_cod} {title = "Resync. Project change. ParCC and ParExec and CoD. Warm"}
-resync_pr_change_pip_warm = ${base_project_change_warm} ${mode_ip} {title = "Resync. Project change. ParIP. Warm"}
-resync_pr_change_pip_iip_warm = ${base_project_change_warm} ${mode_iip} {title = "Resync. Project change. ParIP and IncIp. Warm"}
+resync_pr_scr_change_vt_warm = ${base_pr_scr_change_warm} {title = "Resync. Project change. Vintage. Warm"}
+resync_pr_scr_change_cc_warm = ${base_pr_scr_change_warm} ${mode_cc} {title = "Resync. Project change. CC. Warm"}
+resync_pr_scr_change_pcc_warm = ${base_pr_scr_change_warm} ${mode_pcc} {title = "Resync. Project change. ParCC. Warm"}
+resync_pr_scr_change_pcc_par_warm = ${base_pr_scr_change_warm} ${mode_pcc_par} {title = "Resync. Project change. ParCC and ParExec. Warm"}
+resync_pr_scr_change_pcc_par_cod_warm = ${base_pr_scr_change_warm} ${mode_pcc_par_cod} {title = "Resync. Project change. ParCC and ParExec and CoD. Warm"}
+resync_pr_scr_change_pip_warm = ${base_pr_scr_change_warm} ${mode_ip} {title = "Resync. Project change. ParIP. Warm"}
+resync_pr_scr_change_pip_iip_warm = ${base_pr_scr_change_warm} ${mode_iip} {title = "Resync. Project change. ParIP and IncIp. Warm"}
 
 # Resync. No change. Cold daemon
 base_no_change_cold = ${base_scenario} {
