@@ -1,11 +1,10 @@
 package com.logic
 
-import org.gradle.api.Plugin
 import org.gradle.api.JavaVersion
+import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
-import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 class CompositeBuildPluginAndroidLib : Plugin<Project> {
@@ -19,9 +18,9 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
                 apply("org.jetbrains.kotlin.plugin.compose")
             }
 
-            extensions.configure<com.android.build.gradle.LibraryExtension>  {
-                namespace = "com.awesome." + target.name.replace(":","_").replace("-", "")
-                compileSdk = 35
+            extensions.configure<com.android.build.gradle.LibraryExtension> {
+                namespace = "com.awesome." + target.name.asProjectNameToNamespace()
+                compileSdk = 36
                 defaultConfig {
                     minSdk = 24
                     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -29,7 +28,10 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
                 buildTypes {
                     getByName("release") {
                         isMinifyEnabled = false
-                        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+                        proguardFiles(
+                            getDefaultProguardFile("proguard-android-optimize.txt"),
+                            "proguard-rules.pro"
+                        )
                     }
                 }
                 compileOptions {
@@ -41,12 +43,13 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
                 }
             }
             target.extensions.getByType(KotlinAndroidProjectExtension::class.java).apply {
-                    jvmToolchain(23)
+                jvmToolchain(23)
             }
 
-            target.extensions.getByType(org.gradle.api.plugins.JavaPluginExtension::class.java).apply {
-                toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
-            }
+            target.extensions.getByType(org.gradle.api.plugins.JavaPluginExtension::class.java)
+                .apply {
+                    toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
+                }
 
             dependencies {
 
