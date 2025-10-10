@@ -1,3 +1,5 @@
+# Requires Gradle Profiler v0.23.0-alpha-2 or later
+
 default-scenarios = []
 
 scenario-groups {
@@ -64,7 +66,8 @@ base_pre_build_cleaning = ${base_scenario} {
   // The external dependencies are populated by the initial warm-up builds.
   clear-dir = [{
     schedule = BUILD
-    target = "../gradle-user-home"
+    root = GRADLE_USER_HOME
+    target = "."
     keep = [
       "caches"
       "wrapper" // keep the wrapper to avoid re-downloading Gradle, mimics `clear-gradle-user-home-before` option
@@ -72,7 +75,8 @@ base_pre_build_cleaning = ${base_scenario} {
     ]
   }, {
     schedule = BUILD
-    target = "../gradle-user-home/caches"
+    root = GRADLE_USER_HOME
+    target = "caches"
     keep = ["modules-2"]
   }, {
     schedule = BUILD
