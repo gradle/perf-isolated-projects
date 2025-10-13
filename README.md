@@ -6,7 +6,10 @@ Projects and scenarios for benchmarking Isolated Projects.
 
 Various scenarios for Sync are located in [android-sync.scenarios](./android-sync.scenarios).
 
-They require Gradle Profiler `v0.23.0-alpha-2` or later.
+They require:
+
+- Gradle Profiler `v0.23.0-alpha-2` or later
+- Java 23 toolchain
 
 Run Sync benchmarks from the root of this repository, and not from the project directory.
 You want the Gradle User Home directory used for benchmarks to be located outside of the project directory.
