@@ -6,12 +6,12 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-plugins {
-    id("com.gradle.develocity") version "4.2"
-}
-
-develocity.buildScan.termsOfUseUrl = "https://gradle.com/help/legal-terms-of-use"
-develocity.buildScan.termsOfUseAgree = "yes"
+//plugins {
+//    id("com.gradle.develocity") version "4.3.2"
+//}
+//
+//develocity.buildScan.termsOfUseUrl = "https://gradle.com/help/legal-terms-of-use"
+//develocity.buildScan.termsOfUseAgree = "yes"
 
 rootProject.name = "android-500-kts"
 

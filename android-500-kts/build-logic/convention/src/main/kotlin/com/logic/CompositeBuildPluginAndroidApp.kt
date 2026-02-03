@@ -14,7 +14,6 @@ class CompositeBuildPluginAndroidApp : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 apply("com.android.application")
-                apply("org.jetbrains.kotlin.android")
                 apply("com.google.devtools.ksp")
                 apply("dagger.hilt.android.plugin")
                 apply("org.jetbrains.kotlin.plugin.compose")
@@ -49,7 +48,7 @@ class CompositeBuildPluginAndroidApp : Plugin<Project> {
             }
             target.extensions.getByType(org.gradle.api.plugins.JavaPluginExtension::class.java)
                 .apply {
-                    toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
+                    toolchain.languageVersion.set(JavaLanguageVersion.of(23))
                 }
             // Hilt missing Java Toolchain support https://github.com/google/dagger/issues/4623
             val toolchains = target.extensions.getByType(JavaToolchainService::class.java)

@@ -12,7 +12,6 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 apply("com.android.library")
-                apply("org.jetbrains.kotlin.android")
                 apply("com.google.devtools.ksp")
                 apply("dagger.hilt.android.plugin")
                 apply("org.jetbrains.kotlin.plugin.compose")
@@ -28,10 +27,7 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
                 buildTypes {
                     getByName("release") {
                         isMinifyEnabled = false
-                        proguardFiles(
-                            getDefaultProguardFile("proguard-android-optimize.txt"),
-                            "proguard-rules.pro"
-                        )
+                        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
                     }
                 }
                 compileOptions {
@@ -43,13 +39,12 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
                 }
             }
             target.extensions.getByType(KotlinAndroidProjectExtension::class.java).apply {
-                jvmToolchain(23)
+                    jvmToolchain(23)
             }
 
-            target.extensions.getByType(org.gradle.api.plugins.JavaPluginExtension::class.java)
-                .apply {
-                    toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
-                }
+            target.extensions.getByType(org.gradle.api.plugins.JavaPluginExtension::class.java).apply {
+                toolchain.languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(23))
+            }
 
             dependencies {
 
