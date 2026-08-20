@@ -74,11 +74,14 @@ stays the only variable.
 
 Configuration-time scenarios for the comparison are in
 [java-config.scenarios](./java-config.scenarios) — cold daemon throughout, in three families
-(no configuration cache, configuration-cache miss, build-logic change), one scenario group per
-project:
+(no configuration cache, configuration-cache miss, build-logic change), with one scenario group
+per project so all three DSLs can be measured against each other:
 
 ```bash
 DISTRO='/path/to/gradle-xdcl/packaging/distributions-full/build/bin distribution'
+
+gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+  --gradle-version "$DISTRO" --project-dir java-extra-large      --group groovy
 
 gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
   --gradle-version "$DISTRO" --project-dir java-extra-large-kts  --group kts
