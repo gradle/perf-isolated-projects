@@ -3,10 +3,18 @@ pluginManagement {
     gradlePluginPortal()
     google()
   }
+  includeBuild("build-logic")
+}
+
+// `apply false` exports the plugin's classpath to every project, which is both what lets the
+// lifecycle callback below resolve it and what carries a build-logic ABI change down to each
+// project's build script.
+plugins {
+  id("java-conventions") apply false
 }
 
 gradle.lifecycle.beforeProject {
-  plugins.apply("java-library")
+  plugins.apply("java-conventions")
 }
 
 fun includeShardA() {

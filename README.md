@@ -40,9 +40,18 @@ To run Sync benchmarks on projects with Groovy DSL, modify the scenario file by 
 A java-only replica of [perf-android-extra-large](https://github.com/gradle/perf-android-extra-large). Every project is
 a `java-library`. Contains ~6k subprojects.
 
+The `java-library` plugin is applied through a `java-conventions` precompiled script plugin in an
+included `build-logic` build, exported to every project via `plugins { id 'java-conventions' apply
+false }` in the settings and applied by a `gradle.lifecycle.beforeProject` callback. That export is
+what puts the build-logic jar on each project's plugin classpath — so an ABI change in `build-logic`
+invalidates every project's compiled build script, which is what a build-logic-change benchmark is
+supposed to measure. Changing the settings script instead recompiles only that one script and leaves
+all 8190 project scripts served from the compiled-script cache.
+
 ### java-extra-large-kts
 
-Same as `java-extra-large`, but uses Kotlin DSL
+Same as `java-extra-large`, but uses Kotlin DSL — including the `build-logic` convention plugin,
+written as a precompiled `.gradle.kts` script plugin.
 
 ### java-extra-large-xdcl
 

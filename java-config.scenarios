@@ -146,20 +146,26 @@ xdcl_ccmiss_ip  = ${base_ccmiss} ${mode_ip} {title = "XDCL. Cold daemon. CC miss
 # ---------------------------------------------------------------------------------------------
 # 3. Build logic change — the build's own logic is edited, so everything reconfigures.
 #
-#    The three builds keep that logic in different places, which is the point of the comparison:
-#      - XDCL puts it in the `build-logic` included build (the reaction that applies java-library
-#        and wires the project dependencies), so the change is an ABI change to a Java source —
-#        the plugin recompiles and every project reconfigures.
-#      - The Groovy and Kotlin DSL builds have no build-logic; their equivalent logic is the
-#        settings script (`gradle.lifecycle.beforeProject { plugins.apply("java-library") }`), so
-#        the change goes there — the settings script recompiles and every project reconfigures.
-#    All three invalidate the whole build; none has a cheaper option available to it.
+#    All three builds keep that logic in an included `build-logic` build, so the change is the
+#    same kind of edit in each: an ABI change to a source the convention plugin depends on.
+#      - XDCL      — the Java reaction that applies java-library and wires project dependencies.
+#      - Groovy    — a helper the precompiled `java-conventions` script plugin references.
+#      - Kotlin    — the same, in Kotlin.
+#    In every case the build-logic jar changes on each project's plugin classpath, so the plugin
+#    recompiles, EVERY project build script is invalidated and recompiled, and the whole build
+#    reconfigures. Verified on fixtures: the compiled-script cache grows after the change
+#    (Kotlin 216 -> 399 entries, Groovy 171 -> 308) and does not after an unchanged rerun.
+#
+#    This matters. Mutating the settings script instead — the obvious shortcut when a build has
+#    no build-logic — recompiles only that one script and leaves all 8190 project scripts served
+#    from the compiled-script cache, so it measures re-execution, not recompilation, and reports
+#    Groovy and Kotlin as indistinguishable.
 # ---------------------------------------------------------------------------------------------
 base_groovy_blchange = ${base_scenario} {
-  apply-build-script-change-to = "settings.gradle"
+  apply-abi-change-to = "build-logic/src/main/groovy/Support.groovy"
 }
 base_kts_blchange = ${base_scenario} {
-  apply-build-script-change-to = "settings.gradle.kts"
+  apply-abi-change-to = "build-logic/src/main/kotlin/Support.kt"
 }
 base_xdcl_blchange = ${base_scenario} {
   apply-abi-change-to = "build-logic/src/main/java/perf/buildlogic/JavaLibraryReaction.java"

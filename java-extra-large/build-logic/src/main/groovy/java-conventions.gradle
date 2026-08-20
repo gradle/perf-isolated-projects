@@ -1,0 +1,8 @@
+import conventions.Support
+
+plugins {
+  id 'java-library'
+}
+
+// Couples the convention to Support's ABI, so an ABI change there reaches every project script.
+def conventionMarker = Support.marker()
