@@ -149,8 +149,11 @@ xdcl_ccmiss_ip  = ${base_ccmiss} ${mode_ip} {title = "XDCL. Cold daemon. CC miss
 #    All three builds keep that logic in an included `build-logic` build, so the change is the
 #    same kind of edit in each: an ABI change to a source the convention plugin depends on.
 #      - XDCL      — the Java reaction that applies java-library and wires project dependencies.
-#      - Groovy    — a helper the precompiled `java-conventions` script plugin references.
-#      - Kotlin    — the same, in Kotlin.
+#      - Groovy    — a Java helper the precompiled `java-conventions` script plugin references.
+#      - Kotlin    — the same.
+#    The helper is Java in all three (`apply-abi-change-to` accepts only Java and Kotlin sources
+#    anyway), so the ABI change itself is identical work and the DSL of the 8190 project scripts
+#    stays the only variable.
 #    In every case the build-logic jar changes on each project's plugin classpath, so the plugin
 #    recompiles, EVERY project build script is invalidated and recompiled, and the whole build
 #    reconfigures. Verified on fixtures: the compiled-script cache grows after the change
@@ -162,10 +165,10 @@ xdcl_ccmiss_ip  = ${base_ccmiss} ${mode_ip} {title = "XDCL. Cold daemon. CC miss
 #    Groovy and Kotlin as indistinguishable.
 # ---------------------------------------------------------------------------------------------
 base_groovy_blchange = ${base_scenario} {
-  apply-abi-change-to = "build-logic/src/main/groovy/Support.groovy"
+  apply-abi-change-to = "build-logic/src/main/java/conventions/Support.java"
 }
 base_kts_blchange = ${base_scenario} {
-  apply-abi-change-to = "build-logic/src/main/kotlin/Support.kt"
+  apply-abi-change-to = "build-logic/src/main/java/conventions/Support.java"
 }
 base_xdcl_blchange = ${base_scenario} {
   apply-abi-change-to = "build-logic/src/main/java/perf/buildlogic/JavaLibraryReaction.java"

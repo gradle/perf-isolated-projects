@@ -48,6 +48,10 @@ invalidates every project's compiled build script, which is what a build-logic-c
 supposed to measure. Changing the settings script instead recompiles only that one script and leaves
 all 8190 project scripts served from the compiled-script cache.
 
+The convention references a small Java `Support` class, which is the ABI-change target benchmarks
+mutate. It is Java in all three builds so that the change itself is identical work, leaving the DSL
+of the project scripts as the only variable.
+
 ### java-extra-large-kts
 
 Same as `java-extra-large`, but uses Kotlin DSL — including the `build-logic` convention plugin,
