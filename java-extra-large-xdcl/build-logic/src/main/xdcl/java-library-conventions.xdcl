@@ -1,0 +1,8 @@
+// The PluginDefaults descriptor. Its filename is the canonical plugin id, and the `reactions`
+// list binds the reaction onto the generated carrier (no implementationClass, so the carrier is
+// the applied plugin).
+plugin {
+  displayName "Java library conventions"
+  description "Applies java-library and wires the project dependencies declared in build.gradle.xdcl."
+  reactions [ :perf.buildlogic.JavaLibraryReaction ]
+}

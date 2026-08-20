@@ -1,0 +1,7 @@
+javaLibrary {
+  dependencies {
+    api [
+      ":module07:module07:module4",
+    ]
+  }
+}

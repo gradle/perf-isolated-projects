@@ -1,0 +1,32 @@
+javaLibrary {
+  dependencies {
+    api [
+      ":module06:module22:module4",
+      ":module08:module022:module3",
+      ":module08:module061:module01:module7",
+      ":module08:module191:module4",
+      ":module08:module253:module1",
+      ":module08:module390:module1",
+      ":module08:module489:module5",
+      ":module08:module655:module3",
+      ":module08:module671:module5",
+      ":module08:module712:module3",
+      ":module08:module717:module4",
+      ":module08:module718:module4",
+      ":module08:module719:module2",
+      ":module08:module716:module5",
+      ":module08:module733:module3",
+      ":module08:module760:module2",
+      ":module08:module789:module3",
+      ":module09:module34:module2",
+      ":module21:module1:module28",
+      ":module21:module3:module08",
+      ":module23:module2:module3",
+      ":module23:module8:module3",
+    ]
+    implementation [
+      ":module08:module338:module7",
+      ":module23:module5:module2",
+    ]
+  }
+}

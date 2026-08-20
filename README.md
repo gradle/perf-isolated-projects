@@ -43,3 +43,50 @@ a `java-library`. Contains ~6k subprojects.
 ### java-extra-large-kts
 
 Same as `java-extra-large`, but uses Kotlin DSL
+
+### java-extra-large-xdcl
+
+Same as `java-extra-large-kts` — same project structure, same dependency graph, functionally
+equivalent — but declared with XDCL, Gradle's declarative configuration language, instead of the
+Kotlin DSL. One `build.gradle.xdcl` per project (8190 of them, including the root) and a
+`settings.gradle.xdcl` with the same 6237 `include` entries.
+
+Everything the Kotlin DSL build does imperatively is declared instead: each project writes
+
+```
+javaLibrary {
+  dependencies {
+    api [":module08:module841:module2"]
+  }
+}
+```
+
+and a single declarative plugin — `java-library-conventions`, in the included `build-logic` build —
+applies `java-library` and wires those project dependencies. `build-logic` follows the standard XDCL
+plugin layout: a `.xdsl` schema, a `<plugin-id>.xdcl` PluginDefaults descriptor, and one
+`Reaction<JavaLibrary, Project>`, built by the distribution's `plugin-development-ecosystem`. There
+is no `build.gradle[.kts]` anywhere in the build.
+
+Running it needs an XDCL-integrated Gradle distribution — stock Gradle cannot evaluate
+`*.gradle.xdcl`. Point `--gradle-version` at the distribution's install image. That same
+distribution runs `java-extra-large-kts` unchanged, so benchmark both sides with it and the DSL
+stays the only variable.
+
+Configuration-time scenarios for the comparison are in
+[java-config.scenarios](./java-config.scenarios) — cold daemon throughout, in three families
+(no configuration cache, configuration-cache miss, build-logic change), one scenario group per
+project:
+
+```bash
+DISTRO='/path/to/gradle-xdcl/packaging/distributions-full/build/bin distribution'
+
+gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+  --gradle-version "$DISTRO" --project-dir java-extra-large-kts  --group kts
+
+gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+  --gradle-version "$DISTRO" --project-dir java-extra-large-xdcl --group xdcl
+```
+
+See the heap-sizing note at the top of that file: the projects ship `-Xmx32736m`, but 4 GiB is
+enough for either side and a smaller machine will have the kernel kill the daemon long before
+the JVM would collect.

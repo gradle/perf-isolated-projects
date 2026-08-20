@@ -1,0 +1,9 @@
+javaLibrary {
+  dependencies {
+    implementation [
+      ":module08:module190",
+      ":module08:module435:module11",
+      ":module17:module1:module11:module3",
+    ]
+  }
+}

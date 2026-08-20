@@ -1,0 +1,8 @@
+javaLibrary {
+  dependencies {
+    api [
+      ":module06:module12:module5",
+      ":module08:module253:module1",
+    ]
+  }
+}

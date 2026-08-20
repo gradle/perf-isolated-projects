@@ -1,0 +1,9 @@
+javaLibrary {
+  dependencies {
+    implementation [
+      ":module03:module14:module2",
+      ":module03:module14:module4",
+      ":module21:module1:module44:module2",
+    ]
+  }
+}

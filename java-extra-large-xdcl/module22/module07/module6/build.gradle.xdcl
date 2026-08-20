@@ -1,0 +1,10 @@
+javaLibrary {
+  dependencies {
+    implementation [
+      ":module22:module03:module07",
+      ":module22:module04",
+      ":module22:module07:module1",
+      ":module22:module10",
+    ]
+  }
+}

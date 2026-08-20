@@ -1,0 +1,7 @@
+javaLibrary {
+  dependencies {
+    api [
+      ":module06:module32:module6",
+    ]
+  }
+}

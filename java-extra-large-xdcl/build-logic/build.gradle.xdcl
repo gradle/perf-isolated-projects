@@ -1,0 +1,5 @@
+// The whole build setup for the plugin project: the reaction behind `xdclGradlePlugin` applies
+// java-library, java-gradle-plugin and the bundled xdcl codegen plugin. Everything else is
+// single-sourced from src/main/xdcl/.
+xdclGradlePlugin {
+}

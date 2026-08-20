@@ -1,0 +1,17 @@
+package perf.buildlogic
+
+/// Dependencies on other projects of the same build, by scope. Each entry is a Gradle project
+/// path, e.g. ":module08:module291". This build has no external dependencies and no sources, so
+/// the project-path list is the whole dependency surface it needs.
+record ProjectDependencies {
+  api: [String]?
+  implementation: [String]?
+}
+
+/// The project type every project in this build declares: a `java-library` whose dependencies are
+/// other projects of the build.
+template JavaLibrary {
+  javaLibrary {
+    dependencies: ProjectDependencies?
+  }
+}

@@ -1,0 +1,156 @@
+# Configuration-time benchmarks: java-extra-large-kts (Kotlin DSL) vs java-extra-large-xdcl (XDCL).
+#
+# Requires Gradle Profiler v0.26.0-alpha-1 or later.
+#
+# The two project trees are structurally identical — same 6237 `include` entries, same 8190
+# projects, same 81,496 project dependencies, same task graph — so the DSL is the only variable.
+# Run BOTH sides with the SAME Gradle distribution: the XDCL-integrated one, which runs the
+# Kotlin DSL build unchanged. Stock Gradle cannot evaluate `*.gradle.xdcl`.
+#
+#   DISTRO='/path/to/gradle-xdcl/packaging/distributions-full/build/bin distribution'
+#
+#   gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+#     --gradle-version "$DISTRO" --project-dir java-extra-large-kts  --group kts
+#
+#   gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+#     --gradle-version "$DISTRO" --project-dir java-extra-large-xdcl --group xdcl
+#
+# Run from the root of this repository so the Gradle User Home used for benchmarking lands
+# outside the project directories.
+#
+# WHAT IS MEASURED
+# Every scenario runs `classes --dry-run`, which configures all 8190 projects and builds the
+# full task graph but executes nothing, so wall-clock time is configuration. `measured-build-ops`
+# additionally reports the configuration phase on its own — that is the column to compare when
+# total time picks up daemon-startup noise.
+#
+# Every scenario uses a COLD DAEMON: each measured build runs in a JVM that has just started.
+# The warm-ups exist to populate the Gradle User Home (notably the Kotlin DSL compiled-script
+# cache), not to warm a daemon — so the measured iterations pay for configuration, not for
+# first-time script compilation. To add warm-daemon variants later, copy a scenario and set
+# `daemon = warm`.
+
+# HEAP SIZING
+# Both projects ship `org.gradle.jvmargs=-Xmx32736m`, far more than these scenarios need.
+# Measured on this build (cold single-use daemon, `classes --dry-run`, all 8190 projects):
+#
+#   -Xmx     XDCL              Kotlin DSL
+#   2g       OOM               -
+#   3g       27s  (plateau)    122s (GC thrashing)
+#   4g       30s               60s  (plateau); 82s with CC, 58s with IP
+#   6g       28s               60s
+#
+# So 4 GiB of heap is enough for either side in any of the modes below, and neither gets
+# faster above it. Size the MACHINE for heap + JVM overhead + the profiler's own JVM: 16 GiB
+# is comfortable. On a machine smaller than that the shipped 32 GiB setting is actively
+# harmful — the JVM never collects before the kernel OOM-killer takes the daemon, which
+# surfaces as "Gradle build daemon disappeared unexpectedly" rather than a heap error.
+# Override it per run rather than editing gradle.properties (which is deliberately identical
+# in both projects) by adding to base_scenario:
+#
+#   jvm-args = ["-Xmx6g", "-Dfile.encoding=UTF-8"]
+
+default-scenarios = []
+
+scenario-groups {
+  # One group per project — the two cannot run in a single invocation, they need different
+  # --project-dir values.
+  kts  = [kts_cold_vt, kts_ccmiss_cc, kts_ccmiss_ip, kts_blchange_vt, kts_blchange_cc, kts_blchange_ip]
+  xdcl = [xdcl_cold_vt, xdcl_ccmiss_cc, xdcl_ccmiss_ip, xdcl_blchange_vt, xdcl_blchange_cc, xdcl_blchange_ip]
+
+  # One group per condition, if you want to run the families separately.
+  kts_ccmiss    = [kts_ccmiss_cc, kts_ccmiss_ip]
+  kts_blchange  = [kts_blchange_vt, kts_blchange_cc, kts_blchange_ip]
+  xdcl_ccmiss   = [xdcl_ccmiss_cc, xdcl_ccmiss_ip]
+  xdcl_blchange = [xdcl_blchange_vt, xdcl_blchange_cc, xdcl_blchange_ip]
+}
+
+base_scenario {
+  tasks = ["classes"]
+  gradle-args = ["--dry-run"]
+  run-using = cli
+  daemon = cold
+
+  warm-ups = 2
+  iterations = 5
+
+  system-properties {
+    "org.gradle.workers.max" = "8"
+  }
+
+  # Reports the configuration phase separately from total build time.
+  measured-build-ops = [
+    "org.gradle.initialization.ConfigureBuildBuildOperationType"
+  ]
+}
+
+# Gradle modes.
+# Note: careful with array values — HOCON replaces them, it does not merge them.
+mode_vt {
+  # Vintage: no configuration cache, so every build configures from scratch.
+}
+mode_cc {
+  system-properties {
+    "org.gradle.configuration-cache" = "true"
+  }
+}
+mode_ip {
+  system-properties {
+    "org.gradle.unsafe.isolated-projects" = "true"
+  }
+}
+
+# ---------------------------------------------------------------------------------------------
+# 1. Cold daemon, no configuration cache — the baseline. Nothing to reuse, so every build
+#    configures all 8190 projects from scratch.
+# ---------------------------------------------------------------------------------------------
+kts_cold_vt  = ${base_scenario} ${mode_vt} {title = "Kotlin DSL. Cold daemon. No CC"}
+xdcl_cold_vt = ${base_scenario} ${mode_vt} {title = "XDCL. Cold daemon. No CC"}
+
+# ---------------------------------------------------------------------------------------------
+# 2. Configuration cache miss — the entry is dropped before each build, so the build has to
+#    reconfigure and store a new one. Vintage has no configuration cache and so has no variant
+#    here; its equivalent is scenario family 1.
+#
+#    The miss is forced by deleting `.gradle/configuration-cache` rather than by editing a build
+#    script: the profiler's `apply-build-script-change-to` appends `println(...)`, which is a
+#    valid Kotlin DSL statement but not valid XDCL, so an edit-driven miss cannot be expressed
+#    symmetrically across the two DSLs. Deleting the entry costs both sides the same thing —
+#    a full reconfiguration — and keeps the comparison honest.
+# ---------------------------------------------------------------------------------------------
+base_ccmiss = ${base_scenario} {
+  clear-configuration-cache-state-before = BUILD
+}
+
+kts_ccmiss_cc   = ${base_ccmiss} ${mode_cc} {title = "Kotlin DSL. Cold daemon. CC miss"}
+kts_ccmiss_ip   = ${base_ccmiss} ${mode_ip} {title = "Kotlin DSL. Cold daemon. CC miss. IP"}
+
+xdcl_ccmiss_cc  = ${base_ccmiss} ${mode_cc} {title = "XDCL. Cold daemon. CC miss"}
+xdcl_ccmiss_ip  = ${base_ccmiss} ${mode_ip} {title = "XDCL. Cold daemon. CC miss. IP"}
+
+# ---------------------------------------------------------------------------------------------
+# 3. Build logic change — the build's own logic is edited, so everything reconfigures.
+#
+#    The two builds keep that logic in different places, which is the point of the comparison:
+#      - XDCL puts it in the `build-logic` included build (the reaction that applies java-library
+#        and wires the project dependencies), so the change is an ABI change to a Java source —
+#        the plugin recompiles and every project reconfigures.
+#      - The Kotlin DSL build has no build-logic; its equivalent logic is the settings script
+#        (`gradle.lifecycle.beforeProject { plugins.apply("java-library") }`), so the change goes
+#        there — the settings script recompiles and every project reconfigures.
+#    Both invalidate the whole build; neither has a cheaper option available to it.
+# ---------------------------------------------------------------------------------------------
+base_kts_blchange = ${base_scenario} {
+  apply-build-script-change-to = "settings.gradle.kts"
+}
+base_xdcl_blchange = ${base_scenario} {
+  apply-abi-change-to = "build-logic/src/main/java/perf/buildlogic/JavaLibraryReaction.java"
+}
+
+kts_blchange_vt  = ${base_kts_blchange}  ${mode_vt} {title = "Kotlin DSL. Cold daemon. Build logic change. No CC"}
+kts_blchange_cc  = ${base_kts_blchange}  ${mode_cc} {title = "Kotlin DSL. Cold daemon. Build logic change. CC"}
+kts_blchange_ip  = ${base_kts_blchange}  ${mode_ip} {title = "Kotlin DSL. Cold daemon. Build logic change. IP"}
+
+xdcl_blchange_vt = ${base_xdcl_blchange} ${mode_vt} {title = "XDCL. Cold daemon. Build logic change. No CC"}
+xdcl_blchange_cc = ${base_xdcl_blchange} ${mode_cc} {title = "XDCL. Cold daemon. Build logic change. CC"}
+xdcl_blchange_ip = ${base_xdcl_blchange} ${mode_ip} {title = "XDCL. Cold daemon. Build logic change. IP"}

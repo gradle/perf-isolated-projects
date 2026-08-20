@@ -1,0 +1,7 @@
+javaLibrary {
+  dependencies {
+    implementation [
+      ":module08:module464:module1",
+    ]
+  }
+}

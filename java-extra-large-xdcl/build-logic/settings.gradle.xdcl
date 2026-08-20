@@ -1,0 +1,11 @@
+// The build-logic included build: authored declaratively, no build.gradle[.kts] anywhere.
+// `plugin-development-ecosystem` is a built-in of the XDCL-integrated distribution, so it needs
+// neither a version nor a repository.
+settings {
+  rootProject {
+    name "build-logic"
+  }
+  plugins [
+    { id "plugin-development-ecosystem" }
+  ]
+}

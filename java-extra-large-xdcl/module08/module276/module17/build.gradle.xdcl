@@ -1,0 +1,16 @@
+javaLibrary {
+  dependencies {
+    api [
+      ":module08:module253:module1",
+      ":module08:module276:module25",
+      ":module08:module276:module26",
+    ]
+    implementation [
+      ":module08:module033:module6",
+      ":module08:module239:module1",
+      ":module08:module279:module2",
+      ":module08:module281:module10",
+      ":module08:module338:module7",
+    ]
+  }
+}
