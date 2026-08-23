@@ -1,0 +1,74 @@
+# Warm-daemon configuration-time benchmarks across the three DSLs — the companion to
+# java-config.scenarios (same projects, same conventions; read the notes there first).
+#
+# WHAT IS MEASURED
+# One scenario family: warm daemon, configuration-cache miss, isolated projects. The daemon is
+# started and JIT-warmed by the warm-ups; before EVERY build (warm-ups included) the project's
+# configuration-cache state is deleted, so each measured build reconfigures all 8190 projects
+# and stores a fresh entry — the steady-state cost of a CC miss in an IDE/daemon-resident
+# workflow, as opposed to java-config.scenarios' cold-daemon variants.
+#
+# The compiled-script caches in the Gradle user home are NOT cleared: the script DSLs run with
+# their compiled scripts cached (their best case; the first warm-up pays the compilation).
+#
+# Run from the root of this repository (so the Gradle user home lands outside the projects),
+# one group per project dir, all three against the SAME XDCL-integrated distribution:
+#
+#   DISTRO='/path/to/gradle-xdcl/packaging/distributions-full/build/bin distribution'
+#
+#   gradle-profiler --benchmark --scenario-file java-config-warm.scenarios --csv-format long \
+#     --gradle-version "$DISTRO" --project-dir java-extra-large      --group groovy_warm
+#
+#   gradle-profiler --benchmark --scenario-file java-config-warm.scenarios --csv-format long \
+#     --gradle-version "$DISTRO" --project-dir java-extra-large-kts  --group kts_warm
+#
+#   gradle-profiler --benchmark --scenario-file java-config-warm.scenarios --csv-format long \
+#     --gradle-version "$DISTRO" --project-dir java-extra-large-xdcl --group xdcl_warm
+#
+# jvm-args overrides the projects' shipped -Xmx32736m (see the heap-sizing note in
+# java-config.scenarios — 4 GiB is enough for either side; 6 GiB leaves margin).
+#
+# MACHINES UNDER ~16 GiB: jvm-args does NOT reach the profiler's initial "inspecting the build"
+# invocation, which runs with the projects' shipped 32 GiB setting and gets OOM-killed by the
+# kernel on the Kotlin build ("Gradle build daemon disappeared unexpectedly"). Cover it by also
+# dropping the override into the benchmark Gradle user home (./gradle-user-home relative to
+# where you run the profiler) — user-home gradle.properties beats the project's:
+#
+#   echo 'org.gradle.jvmargs=-Xmx6g -Dfile.encoding=UTF-8' > gradle-user-home/gradle.properties
+
+default-scenarios = []
+
+scenario-groups {
+  groovy_warm = [groovy_warm_ccmiss_ip]
+  kts_warm    = [kts_warm_ccmiss_ip]
+  xdcl_warm   = [xdcl_warm_ccmiss_ip]
+}
+
+base_warm_scenario {
+  tasks = ["classes"]
+  gradle-args = ["--dry-run"]
+  run-using = cli
+  daemon = warm
+
+  warm-ups = 5
+  iterations = 10
+
+  jvm-args = ["-Xmx6g", "-Dfile.encoding=UTF-8"]
+
+  # A CC miss before every build, warm-ups included, so the JIT warms the store path too.
+  clear-configuration-cache-state-before = BUILD
+
+  system-properties {
+    "org.gradle.workers.max" = "8"
+    "org.gradle.unsafe.isolated-projects" = "true"
+  }
+
+  # Reports the configuration phase separately from total build time.
+  measured-build-ops = [
+    "org.gradle.initialization.ConfigureBuildBuildOperationType"
+  ]
+}
+
+groovy_warm_ccmiss_ip = ${base_warm_scenario} {title = "Groovy DSL. Warm daemon. CC miss. IP"}
+kts_warm_ccmiss_ip    = ${base_warm_scenario} {title = "Kotlin DSL. Warm daemon. CC miss. IP"}
+xdcl_warm_ccmiss_ip   = ${base_warm_scenario} {title = "XDCL. Warm daemon. CC miss. IP"}
