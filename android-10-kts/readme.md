@@ -10,8 +10,8 @@ The following modifications were made:
 
 - Remove plugins: Spotlight, Dependency Analysis
 - Added plugins: Develocity
-- Changed target SDK to 36
+- Changed compile/target SDK to 37
 - Updated dependencies to the latest, including:
-    - AGP: 8.13.0
-    - KGP: 2.2.20
-    - KSP: 2.2.20-2.0.3
+    - AGP: 9.3.2
+    - KGP: 2.4.10
+    - KSP: 2.3.11
