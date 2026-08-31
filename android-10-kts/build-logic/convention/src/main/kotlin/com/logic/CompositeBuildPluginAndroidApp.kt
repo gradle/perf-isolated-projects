@@ -14,7 +14,6 @@ class CompositeBuildPluginAndroidApp : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 apply("com.android.application")
-                apply("org.jetbrains.kotlin.android")
                 apply("com.google.devtools.ksp")
                 apply("dagger.hilt.android.plugin")
                 apply("org.jetbrains.kotlin.plugin.compose")
@@ -22,11 +21,11 @@ class CompositeBuildPluginAndroidApp : Plugin<Project> {
 
             extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
                 namespace = "com.awesome." + target.name.asProjectNameToNamespace()
-                compileSdk = 36
+                compileSdk = 37
                 defaultConfig {
                     applicationId = "com.awesome." + target.name.asProjectNameToNamespace()
                     minSdk = 24
-                    targetSdk = 36
+                    targetSdk = 37
                     versionCode = 1
                     versionName = "1.0"
                     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

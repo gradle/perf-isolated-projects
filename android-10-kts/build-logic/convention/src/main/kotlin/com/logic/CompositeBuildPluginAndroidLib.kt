@@ -12,15 +12,14 @@ class CompositeBuildPluginAndroidLib : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 apply("com.android.library")
-                apply("org.jetbrains.kotlin.android")
                 apply("com.google.devtools.ksp")
                 apply("dagger.hilt.android.plugin")
                 apply("org.jetbrains.kotlin.plugin.compose")
             }
 
-            extensions.configure<com.android.build.gradle.LibraryExtension> {
+            extensions.configure<com.android.build.api.dsl.LibraryExtension> {
                 namespace = "com.awesome." + target.name.asProjectNameToNamespace()
-                compileSdk = 36
+                compileSdk = 37
                 defaultConfig {
                     minSdk = 24
                     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
