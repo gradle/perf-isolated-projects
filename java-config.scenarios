@@ -185,3 +185,32 @@ kts_blchange_ip  = ${base_kts_blchange}  ${mode_ip} {title = "Kotlin DSL. Cold d
 xdcl_blchange_vt = ${base_xdcl_blchange} ${mode_vt} {title = "XDCL. Cold daemon. Build logic change. No CC"}
 xdcl_blchange_cc = ${base_xdcl_blchange} ${mode_cc} {title = "XDCL. Cold daemon. Build logic change. CC"}
 xdcl_blchange_ip = ${base_xdcl_blchange} ${mode_ip} {title = "XDCL. Cold daemon. Build logic change. IP"}
+
+# ---------------------------------------------------------------------------------------------
+# 4. Heap sensitivity — family 1 pinned at -Xmx3g, backing the "GC-thrash at 3 GiB" comparison
+#    from the HEAP SIZING table above with a proper multi-iteration series (the table's numbers
+#    were single runs). Scenario jvm-args reach the daemon as a command-line
+#    -Dorg.gradle.jvmargs, which outranks any gradle.properties, so these stay pinned even when
+#    the benchmark user home carries a 6 GiB override.
+#
+#    Not in any group — invoke by name:
+#      gradle-profiler --benchmark --scenario-file java-config.scenarios --csv-format long \
+#        --gradle-version "$DISTRO" --project-dir java-extra-large-kts kts_cold_vt_3g
+#
+#    NOTE two scenarios of the comparison suite cannot be expressed in this file:
+#      - First use (fresh checkout + empty Gradle user home): clear-gradle-user-home-before
+#        cannot wipe the included build-logic's .gradle and build directories, so a profiler
+#        run would keep the compiled convention plugin and skip XDCL's codegen.
+#        Use ./capture-firstuse.sh.
+#      - CPU-sample shares (JFR): the capture is one --profile async-profiler-all run of
+#        xdcl_blchange_vt, but the share computation is custom. Use ./capture-jfr-shares.sh.
+#    ./collect-deck-data.sh runs everything, including these.
+# ---------------------------------------------------------------------------------------------
+kts_cold_vt_3g = ${base_scenario} ${mode_vt} {
+  jvm-args = ["-Xmx3g", "-Dfile.encoding=UTF-8"]
+  title = "Kotlin DSL. Cold daemon. No CC. 3 GiB heap"
+}
+xdcl_cold_vt_3g = ${base_scenario} ${mode_vt} {
+  jvm-args = ["-Xmx3g", "-Dfile.encoding=UTF-8"]
+  title = "XDCL. Cold daemon. No CC. 3 GiB heap"
+}
