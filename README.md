@@ -61,8 +61,8 @@ written as a precompiled `.gradle.kts` script plugin.
 
 Same as `java-extra-large-kts` — same project structure, same dependency graph, functionally
 equivalent — but declared with XDCL, Gradle's declarative configuration language, instead of the
-Kotlin DSL. One `build.gradle.xdcl` per project (8190 of them, including the root) and a
-`settings.gradle.xdcl` with the same 6237 `include` entries.
+Kotlin DSL. One `build.gradle.xdl` per project (8190 of them, including the root) and a
+`settings.gradle.xdl` with the same 6237 `include` entries.
 
 Everything the Kotlin DSL build does imperatively is declared instead: each project writes
 
@@ -81,7 +81,7 @@ plugin layout: a `.xdsl` schema, a `<plugin-id>.xdcl` PluginDefaults descriptor,
 is no `build.gradle[.kts]` anywhere in the build.
 
 Running it needs an XDCL-integrated Gradle distribution — stock Gradle cannot evaluate
-`*.gradle.xdcl`. Point `--gradle-version` at the distribution's install image. That same
+`*.gradle.xdl`. Point `--gradle-version` at the distribution's install image. That same
 distribution runs `java-extra-large-kts` unchanged, so benchmark both sides with it and the DSL
 stays the only variable.
 

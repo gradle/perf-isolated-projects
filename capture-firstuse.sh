@@ -41,7 +41,11 @@ CSV="$OUT/firstuse.csv"
 
 WHICH="${1:-all}"
 ITERATIONS="${2:-3}"
-JVMARGS="-Xmx6g -Dfile.encoding=UTF-8"
+JVMARGS="-Xmx6g -XX:-MaxFDLimit -Dfile.encoding=UTF-8"
+
+# Portable across GNU and BSD/macOS userlands: no `date +%N`, `du -b` or `numfmt` on macOS.
+now_s() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
+dir_bytes() { echo $(( $(du -sk "$1" | cut -f1) * 1024 )); }
 
 project_for() {
   case "$1" in
@@ -73,14 +77,14 @@ run_dialect() {
     log="$OUT/$dialect-$i.log"
     echo ">> first-use $dialect iteration $i/$ITERATIONS ($(date +%H:%M:%S))"
     wipe "$proj"
-    start=$(date +%s.%N)
+    start=$(now_s)
     ( cd "$ROOT/$proj" && "$DISTRO/bin/gradle" -g "$GUH" \
         "-Dorg.gradle.jvmargs=$JVMARGS" -Dorg.gradle.workers.max=8 \
         --dry-run classes ) >"$log" 2>&1
-    end=$(date +%s.%N)
+    end=$(now_s)
     wall=$(awk -v a="$start" -v b="$end" 'BEGIN{printf "%.1f", b-a}')
     stop_daemon   # du without a live daemon still writing, and no lingering 6 GiB JVM
-    bytes=$(du -sb "$GUH" | cut -f1)
+    bytes=$(dir_bytes "$GUH")
     echo "$dialect,$proj,$i,$wall,$bytes" >>"$CSV"
     echo "   $wall s, user home $(numfmt --to=iec "$bytes" 2>/dev/null || echo "$bytes B")"
   done

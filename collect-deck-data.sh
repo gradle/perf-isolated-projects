@@ -41,7 +41,7 @@ mkdir -p gradle-user-home
 # Covers the profiler's inspection build and every scenario without its own jvm-args; the
 # projects ship -Xmx32736m, which the kernel OOM-kills on machines under ~16 GiB of RAM.
 # Scenario jvm-args (the 3g pins) still win: they travel as a command-line -D.
-printf 'org.gradle.jvmargs=-Xmx6g -Dfile.encoding=UTF-8\n' > gradle-user-home/gradle.properties
+printf 'org.gradle.jvmargs=-Xmx6g -XX:-MaxFDLimit -Dfile.encoding=UTF-8\n' > gradle-user-home/gradle.properties
 
 FAILURES=()
 
@@ -77,7 +77,11 @@ prune_script_caches() {
 
 inode_guard() { # <needed-inodes> — abort the leg while it can still fail cleanly
   local need="$1" free
-  free=$(df --output=iavail . | tail -1 | tr -d ' ')
+  if df --output=iavail . >/dev/null 2>&1; then
+    free=$(df --output=iavail . | tail -1 | tr -d ' ')
+  else  # BSD/macOS df: ifree is the 7th column of `df -i`
+    free=$(df -i . | awk 'NR==2 { print $7 }')
+  fi
   if [ "$free" -lt "$need" ]; then
     echo "error: only $free inodes free on $(pwd), need $need for the coming script-cache generations" >&2
     return 1

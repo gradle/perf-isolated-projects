@@ -83,7 +83,7 @@ cd "$ROOT"
 mkdir -p "$OUT" gradle-user-home
 # Covers the profiler's inspection build and every scenario without its own jvm-args; the
 # projects ship -Xmx32736m, which the kernel OOM-kills on machines under ~16 GiB of RAM.
-printf 'org.gradle.jvmargs=-Xmx6g -Dfile.encoding=UTF-8\n' > gradle-user-home/gradle.properties
+printf 'org.gradle.jvmargs=-Xmx6g -XX:-MaxFDLimit -Dfile.encoding=UTF-8\n' > gradle-user-home/gradle.properties
 [ -f "$CSV" ] || csv_header >"$CSV"
 
 for i in $(seq 1 "$RUNS"); do

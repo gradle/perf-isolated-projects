@@ -8,7 +8,7 @@
 # The three project trees are structurally identical — same 6237 `include` entries, same 8190
 # projects, same 81,496 project dependencies, same 24,570-task graph — so the DSL is the only
 # variable. Run ALL THREE with the SAME Gradle distribution: the XDCL-integrated one, which runs
-# the Groovy and Kotlin builds unchanged. Stock Gradle cannot evaluate `*.gradle.xdcl`.
+# the Groovy and Kotlin builds unchanged. Stock Gradle cannot evaluate `*.gradle.xdl`.
 #
 #   DISTRO='/path/to/gradle-xdcl/packaging/distributions-full/build/bin distribution'
 #
@@ -56,7 +56,7 @@
 # Override it per run rather than editing gradle.properties (which is deliberately identical
 # in both projects) by adding to base_scenario:
 #
-#   jvm-args = ["-Xmx6g", "-Dfile.encoding=UTF-8"]
+#   jvm-args = ["-Xmx6g", "-XX:-MaxFDLimit", "-Dfile.encoding=UTF-8"]
 
 default-scenarios = []
 
@@ -207,10 +207,10 @@ xdcl_blchange_ip = ${base_xdcl_blchange} ${mode_ip} {title = "XDCL. Cold daemon.
 #    ./collect-deck-data.sh runs everything, including these.
 # ---------------------------------------------------------------------------------------------
 kts_cold_vt_3g = ${base_scenario} ${mode_vt} {
-  jvm-args = ["-Xmx3g", "-Dfile.encoding=UTF-8"]
+  jvm-args = ["-Xmx3g", "-XX:-MaxFDLimit", "-Dfile.encoding=UTF-8"]
   title = "Kotlin DSL. Cold daemon. No CC. 3 GiB heap"
 }
 xdcl_cold_vt_3g = ${base_scenario} ${mode_vt} {
-  jvm-args = ["-Xmx3g", "-Dfile.encoding=UTF-8"]
+  jvm-args = ["-Xmx3g", "-XX:-MaxFDLimit", "-Dfile.encoding=UTF-8"]
   title = "XDCL. Cold daemon. No CC. 3 GiB heap"
 }
