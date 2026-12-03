@@ -10,7 +10,7 @@ record ProjectDependencies {
 
 /// The project type every project in this build declares: a `java-library` whose dependencies are
 /// other projects of the build.
-template JavaLibrary {
+root JavaLibrary {
   javaLibrary {
     dependencies: ProjectDependencies?
   }
