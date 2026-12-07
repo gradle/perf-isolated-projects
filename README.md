@@ -75,8 +75,8 @@ javaLibrary {
 ```
 
 and a single declarative plugin — `java-library-conventions`, in the included `build-logic` build —
-applies `java-library` and wires those project dependencies. `build-logic` follows the standard XDCL
-plugin layout: a `.xdsl` schema, a `<plugin-id>.xdcl` PluginDefaults descriptor, and one
+applies `java-library` and wires those project dependencies. `build-logic` follows the standard XDL
+plugin layout: a `.xdls` schema, a `<plugin-id>.xdl` plugin descriptor, and one
 `Reaction<JavaLibrary, Project>`, built by the distribution's `plugin-development-ecosystem`. There
 is no `build.gradle[.kts]` anywhere in the build.
 
@@ -84,6 +84,11 @@ Running it needs an XDCL-integrated Gradle distribution — stock Gradle cannot 
 `*.gradle.xdl`. Point `--gradle-version` at the distribution's install image. That same
 distribution runs `java-extra-large-kts` unchanged, so benchmark both sides with it and the DSL
 stays the only variable.
+
+The procedure that reproduces the comparison from a gradle/gradle checkout and an XDL checkout,
+with its script, is in the XDL repository: `contributing/performance-measurements.md` and
+`perf/gradle-configuration/measure.py` of gradle/xdcl. The script holds its own scenarios and
+needs only the three `java-extra-large*` builds of this repository.
 
 Configuration-time scenarios for the comparison are in
 [java-config.scenarios](./java-config.scenarios) — cold daemon throughout, in three families

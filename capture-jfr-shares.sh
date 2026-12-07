@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # CPU-sample shares of a whole cold build, repeated for stability — backs the "3.2% of CPU
-# samples touch xdcl.*" figure with n captures instead of one.
+# samples touch xdl.*" figure with n captures instead of one.
 #
 # Each capture is one `gradle-profiler --profile async-profiler-all` run of xdcl_blchange_vt,
 # the same scenario the original deck capture used (cold daemon, vintage, ABI change to the
@@ -14,8 +14,8 @@
 #   total            all samples in <scenario>-*-cpu-raw-stacks.txt. async-profiler's cpu
 #                    event samples on-CPU threads only, so idle daemon threads are already
 #                    excluded — no share is computed against wall-clock-idle stacks.
-#   xdcl / parse     samples whose stack contains any "xdcl." frame; the parse sub-bucket is
-#                    frames in "xdcl.text." or "xdcl.data." (lexing, parsing, AST), the rest
+#   xdcl / parse     samples whose stack contains any "xdl." frame; the parse sub-bucket is
+#                    frames in "xdl.text." or "xdl.data." (lexing, parsing, AST), the rest
 #                    is evaluation and the Gradle integration.
 #   dep_resolution   stacks touching org.gradle.api.internal.artifacts, or the component /
 #                    resolve engine (org.gradle.internal.component, org.gradle.internal.resolve).
@@ -48,9 +48,9 @@ compute_shares() { # <label> <stacks-file> -> one CSV row on stdout
   awk -v label="$label" '
     {
       n = $NF; total += n
-      if (index($0, "xdcl.")) {
+      if (index($0, "xdl.")) {
         x += n
-        if (index($0, "xdcl.text.") || index($0, "xdcl.data.")) xp += n
+        if (index($0, "xdl.text.") || index($0, "xdl.data.")) xp += n
       }
       a = index($0, "org.gradle.api.internal.artifacts") \
         || index($0, "org.gradle.internal.component") \
